@@ -194,58 +194,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Enhanced Dark mode toggle with improved interaction
-    const themeToggles = document.querySelectorAll('.theme-toggle, .nav-theme-toggle');
-    if (themeToggles.length) {
-        function setTheme(theme) {
-            document.documentElement.setAttribute('data-theme', theme);
-            themeToggles.forEach(toggle => {
-                const icon = toggle.querySelector('i');
-                if (icon) {
-                    if (theme === 'dark') {
-                        icon.classList.remove('fa-moon');
-                        icon.classList.add('fa-sun');
-                    } else {
-                        icon.classList.remove('fa-sun');
-                        icon.classList.add('fa-moon');
-                    }
-                }
-            });
-            // Reinitialize backgrounds for theme
-            if (typeof initVantaBackground === 'function') initVantaBackground();
-            if (typeof initParticles === 'function') initParticles();
-        }
-
-        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-            setTheme(savedTheme);
-        } else if (prefersDarkScheme.matches) {
-            setTheme('dark');
-            localStorage.setItem('theme', 'dark');
-        } else {
-            setTheme('light');
-            localStorage.setItem('theme', 'light');
-        }
-
-        themeToggles.forEach(toggle => {
-            toggle.addEventListener('click', () => {
-                toggle.style.transform = 'rotate(360deg)';
-                setTimeout(() => { toggle.style.transform = ''; }, 300);
-                const currentTheme = document.documentElement.getAttribute('data-theme');
-                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-                setTheme(newTheme);
-                localStorage.setItem('theme', newTheme);
-            });
-        });
-
-        prefersDarkScheme.addEventListener('change', (e) => {
-            if (!localStorage.getItem('theme')) {
-                const newTheme = e.matches ? 'dark' : 'light';
-                setTheme(newTheme);
-            }
-        });
-    }
-    
     // Add scroll reveal animations for section-dividers
     const dividers = document.querySelectorAll('.section-divider');
     if (dividers.length) {
